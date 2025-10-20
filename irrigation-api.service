@@ -1,0 +1,15 @@
+[Unit]
+Description=Irrigation REST API Server
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/garden/irrigation-api
+Environment="IRRIGATION_API_TOKEN=1234567890abcdef"
+ExecStart=/opt/garden/irrigation-api-env/bin/python3 /opt/garden/irrigation-api/irrigation-api.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
